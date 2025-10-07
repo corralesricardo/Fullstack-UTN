@@ -19,20 +19,21 @@ function ProductList() {
     }, [])   //[]) se ejecuta al inicio por unica vez
 
     useEffect(() => {
+        console.log("*******----****")
         console.log(productos)
         console.log("*******----****")
-    }, [productos])// como muestra en la consola los productos por cada actualicion de la variable producto, en este casio solo se actualiza 1 vez.
+    }, [productos])// como muestra en la consola todos los productos por cada actualicion de la variable producto, en este casio solo se actualiza 1 vez.
 
     /////rendizado condicional
     /*//comentado para version 2.///---------------------------------------------
     if(loading){
             return (<h1 style={{color:"orange"}} >Cargando!!!... Please wait</h1>)
         }
-    
+    ///////////////////////////////////
     return(
             <div>
                 {
-                    loading && <p>Cargando!!!!!!...</p> //rendezizadonopcional ver 2, clase 28-1hr_42min
+                    loading && <p>Cargando!!!!!!...</p> //rendezizado opcional ver 2, clase 28-1hr_42min
                 }
                 {        
                 //productos.map((producto)=>(<ProductCard key={producto.id} titulo={producto.title} descripcion={producto.description} precio={producto.price}/>)) //para mamejar variables con los nombres que queramos
@@ -59,17 +60,22 @@ function ProductList() {
     )
     */
 ///////////////////////////////////////////////////
-/*
+
     return(
+        <>
         <div>
             {
-               loading ? <p>¡¡Cargando!!...</p> : productos.map((producto)=>(<ProductCard key={producto.id} {...producto} setData={addCount}/>))
-            }
+              loading ? <p>¡¡Cargando!!...</p> : productos.map((producto)=>(<ProductCard key={producto.id} {...producto} setCount={addCount}/>))
+             }
         </div>
+        <div>
+        {data}
+        </div>
+        </>
     )
-*/
-///////////////////////////////////////////////////
 
+///////////////////////////////////////////////////
+/*
     return (
         <div>
             {loading ? (
@@ -78,22 +84,22 @@ function ProductList() {
              <>
              <p>{data}</p>
              <div>
-                <ProductCard setCount={addCount} />
+                 <ProductCard setCount={addCount} />
             </div> 
             </>
             )}
         </div>
     )
-  
+  */
 //////////////////////////////////////////////////////
 }
 
 export default ProductList
 
 
-//clase 28, 1hr-14min rendizado condicional
 
-//childreen clase 291hr:5m
+
+
 
 
 
